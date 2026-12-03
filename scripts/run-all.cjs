@@ -1,7 +1,8 @@
 const { spawn } = require('node:child_process');
 
 const root = process.cwd();
-const scripts = ['dev', 'dev:v1'];
+const mode = process.argv[2] === 'start' ? 'start' : 'dev';
+const scripts = [mode, `${mode}:v1`];
 const children = [];
 let stopping = false;
 
@@ -43,4 +44,4 @@ for (const script of scripts) {
 process.on('SIGINT', () => stopAll(0));
 process.on('SIGTERM', () => stopAll(0));
 
-console.log('Iniciando API principal (3000) e API V1 (3001). Pressione Ctrl+C para encerrar as duas.');
+console.log(`Iniciando API principal (3000) e API V1 (3001) em modo ${mode}. Pressione Ctrl+C para encerrar as duas.`);

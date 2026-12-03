@@ -12,5 +12,6 @@
     "forceConsistentCasingInFileNames": true,
     "noEmitOnError": true
   },
-  "include": ["src/v1/**/*.ts", "generated/prisma/**/*.ts"]
+  "include": ["src/v1/**/*.ts", "generated/prisma/**/*.ts"],
+  "exclude": ["src/v1/erp/sgpAdapter 2.ts"]
 }
