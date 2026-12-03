@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-v1
+generated/prisma
+data/
+.expo
+apps/mobile/.expo
+.env
+.env.*
+!.env.example
+data/

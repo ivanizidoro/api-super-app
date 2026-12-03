@@ -1,0 +1,46 @@
+{
+  "name": "super-apps-saas",
+  "version": "1.0.0",
+  "description": "A multi-tenant SaaS admin platform prototype for internet providers",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "dev:v1": "tsx watch src/v1/server.ts",
+    "dev:all": "node scripts/dev-all.cjs",
+    "build:v1": "prisma generate && tsc -p tsconfig.v1.json && cp src/v1/package.json dist-v1/package.json && cp src/sgpProtocol.cjs dist-v1/src/sgpProtocol.cjs && cp src/sgpClientService.cjs dist-v1/src/sgpClientService.cjs && cp generated/package.json dist-v1/generated/package.json",
+    "start:v1": "node dist-v1/src/v1/server.js",
+    "test": "node --test tests/*.test.js && tsx --test tests/*.test.ts",
+    "admin:bootstrap": "tsx scripts/bootstrap-super-admin.ts",
+    "typecheck:v1": "prisma generate && tsc --noEmit -p tsconfig.v1.json",
+    "db:generate": "prisma generate",
+    "db:validate": "prisma validate",
+    "db:migrate": "prisma migrate deploy",
+    "admin:dev": "npm --prefix ../apps/admin run dev",
+    "admin:build": "npm --prefix ../apps/admin run build",
+    "mobile:start": "npm --prefix ../apps/mobile run start",
+    "mobile:typecheck": "npm --prefix ../apps/mobile run typecheck"
+  },
+  "dependencies": {
+    "@fastify/jwt": "^10.2.6",
+    "@fastify/rate-limit": "^11.2.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "argon2": "^0.45.1",
+    "better-sqlite3": "^13.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "fastify": "^5.12.7",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.23.1",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/pg": "^8.23.1",
+    "prisma": "^7.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

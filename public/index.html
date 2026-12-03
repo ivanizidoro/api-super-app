@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Super Apps SaaS</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h1>Super Apps</h1>
+        <nav>
+          <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+          <button class="nav-btn" data-section="tenants">Tenants</button>
+          <button class="nav-btn" data-section="config">App</button>
+          <button class="nav-btn" data-section="flags">Feature Flags</button>
+          <button class="nav-btn" data-section="banners">Banners</button>
+          <button class="nav-btn" data-section="maintenance">Manutenções</button>
+          <button class="nav-btn" data-section="notifications">Notificações</button>
+          <button class="nav-btn" data-section="portal">Portal Cliente</button>
+          <button class="nav-btn" data-section="users">Usuários</button>
+          <button class="nav-btn" data-section="chat">Chat</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section id="login-section" class="panel">
+          <h2>Login</h2>
+          <form id="login-form">
+            <label>
+              E-mail
+              <input type="email" name="email" value="super@saas.local" required />
+            </label>
+            <label>
+              Senha
+              <input type="password" name="password" value="admin123" required />
+            </label>
+            <label>
+              Tenant ID
+              <input type="text" name="tenantId" value="tenant-1" />
+            </label>
+            <button type="submit">Entrar</button>
+          </form>
+        </section>
+
+        <section id="dashboard-section" class="panel hidden">
+          <h2>Dashboard</h2>
+          <div id="dashboard-summary" class="stats-grid"></div>
+        </section>
+
+        <section id="tenants-section" class="panel hidden">
+          <h2>Tenants</h2>
+          <div id="tenant-list" class="card-list"></div>
+        </section>
+
+        <section id="config-section" class="panel hidden">
+          <h2>Configuração do App</h2>
+          <form id="app-config-form" class="admin-form">
+            <div class="field-grid">
+              <label>
+                Nome do app
+                <input type="text" name="appName" />
+              </label>
+              <label>
+                Nome do provedor
+                <input type="text" name="providerName" />
+              </label>
+              <label>
+                E-mail de suporte
+                <input type="email" name="supportEmail" />
+              </label>
+              <label>
+                URL de privacidade
+                <input type="url" name="privacyUrl" />
+              </label>
+              <label>
+                URL de termos
+                <input type="url" name="termsUrl" />
+              </label>
+              <label>
+                Cor primária
+                <input type="color" name="primaryColor" />
+              </label>
+            </div>
+            <button type="submit">Salvar configuração</button>
+          </form>
+        </section>
+
+        <section id="flags-section" class="panel hidden">
+          <h2>Feature Flags</h2>
+          <div id="feature-flag-list" class="card-list"></div>
+        </section>
+
+        <section id="banners-section" class="panel hidden">
+          <h2>Banners</h2>
+          <form id="banner-form" class="admin-form">
+            <div class="field-grid">
+              <label>
+                Título
+                <input type="text" name="title" required />
+              </label>
+              <label>
+                Texto do botão
+                <input type="text" name="buttonText" value="Saiba mais" />
+              </label>
+              <label>
+                Imagem
+                <input type="url" name="image" />
+              </label>
+              <label>
+                Ação
+                <input type="text" name="action" value="/plans" />
+              </label>
+              <label>
+                Status
+                <select name="status">
+                  <option value="active">Ativo</option>
+                  <option value="inactive">Inativo</option>
+                </select>
+              </label>
+              <label>
+                Ordem
+                <input type="number" name="order" value="1" />
+              </label>
+            </div>
+            <label>
+              Descrição
+              <textarea name="description" rows="3"></textarea>
+            </label>
+            <button type="submit">Adicionar banner</button>
+          </form>
+          <div id="banner-list" class="card-list"></div>
+        </section>
+
+        <section id="maintenance-section" class="panel hidden">
+          <h2>Manutenções</h2>
+          <form id="maintenance-form" class="admin-form">
+            <div class="field-grid">
+              <label>
+                Título
+                <input type="text" name="title" required />
+              </label>
+              <label>
+                Início
+                <input type="datetime-local" name="startAt" required />
+              </label>
+              <label>
+                Fim
+                <input type="datetime-local" name="endAt" required />
+              </label>
+              <label>
+                Status
+                <select name="status">
+                  <option value="scheduled">Agendada</option>
+                  <option value="published">Publicada</option>
+                  <option value="cancelled">Cancelada</option>
+                  <option value="completed">Finalizada</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Descrição
+              <textarea name="description" rows="4"></textarea>
+            </label>
+            <button type="submit">Adicionar manutenção</button>
+          </form>
+          <div id="maintenance-list" class="card-list"></div>
+        </section>
+
+        <section id="notifications-section" class="panel hidden">
+          <h2>Notificações</h2>
+          <form id="notification-form" class="admin-form">
+            <div class="field-grid">
+              <label>
+                Título
+                <input type="text" name="title" required />
+              </label>
+              <label>
+                Tipo
+                <select name="type">
+                  <option value="information">Informação</option>
+                  <option value="warning">Aviso</option>
+                  <option value="alert">Alerta</option>
+                </select>
+              </label>
+              <label>
+                Status
+                <select name="status">
+                  <option value="active">Ativa</option>
+                  <option value="inactive">Inativa</option>
+                </select>
+              </label>
+              <label>
+                Expira em
+                <input type="datetime-local" name="expiresAt" />
+              </label>
+            </div>
+            <label>
+              Mensagem
+              <textarea name="message" rows="4" required></textarea>
+            </label>
+            <button type="submit">Adicionar notificação</button>
+          </form>
+          <div id="notification-list" class="card-list"></div>
+        </section>
+
+        <section id="portal-section" class="panel hidden">
+          <h2>Portal do cliente</h2>
+          <form id="ticket-form" class="admin-form">
+            <div class="field-grid">
+              <label>
+                Título
+                <input type="text" name="title" required />
+              </label>
+              <label>
+                Categoria
+                <select name="category">
+                  <option value="internet">Internet</option>
+                  <option value="billing">Financeiro</option>
+                  <option value="hardware">Equipamentos</option>
+                  <option value="service">Atendimento</option>
+                </select>
+              </label>
+              <label>
+                Prioridade
+                <select name="priority">
+                  <option value="low">Baixa</option>
+                  <option value="medium" selected>Média</option>
+                  <option value="high">Alta</option>
+                  <option value="urgent">Urgente</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Descrição
+              <textarea name="description" rows="4" required></textarea>
+            </label>
+            <button type="submit">Abrir chamado</button>
+          </form>
+          <div class="portal-grid">
+            <div class="portal-card">
+              <h3>Visão geral</h3>
+              <div id="client-overview" class="mini-grid"></div>
+            </div>
+            <div class="portal-card">
+              <h3>Status da conexão</h3>
+              <div id="client-status" class="mini-grid"></div>
+            </div>
+            <div class="portal-card">
+              <h3>Financeiro</h3>
+              <div id="client-billing" class="mini-grid"></div>
+              <form id="billing-invoice-form" class="admin-form hidden">
+                <h4>Nova fatura de demonstração</h4>
+                <div class="field-grid">
+                  <label>
+                    Cliente
+                    <select name="customerId" required></select>
+                  </label>
+                  <label>
+                    Vencimento
+                    <input type="date" name="dueDate" required />
+                  </label>
+                  <label>
+                    Valor (R$)
+                    <input type="number" name="amount" min="0.01" step="0.01" required />
+                  </label>
+                </div>
+                <label>
+                  Descrição
+                  <input type="text" name="description" required />
+                </label>
+                <button type="submit">Criar fatura</button>
+                <small>Registro demonstrativo. Nenhuma cobrança ou pagamento real será processado.</small>
+              </form>
+            </div>
+            <div class="portal-card">
+              <h3>Chamados</h3>
+              <div id="client-tickets" class="ticket-list"></div>
+            </div>
+          </div>
+          <div class="portal-card" style="margin-top: 20px;">
+            <h3>Resumo de atendimento</h3>
+            <div id="ticket-summary" class="mini-grid"></div>
+          </div>
+          <div class="portal-card" style="margin-top: 20px;">
+            <h3>Gestão de tickets</h3>
+            <div class="field-grid" style="margin-bottom: 12px;">
+              <label>
+                Busca
+                <input type="text" id="ticket-search" placeholder="Buscar por título ou categoria" />
+              </label>
+              <label>
+                Status
+                <select id="ticket-status-filter">
+                  <option value="all">Todos</option>
+                  <option value="open">Abertos</option>
+                  <option value="in_progress">Em andamento</option>
+                  <option value="resolved">Resolvidos</option>
+                  <option value="closed">Fechados</option>
+                </select>
+              </label>
+            </div>
+            <div id="ticket-admin-list" class="card-list"></div>
+          </div>
+        </section>
+
+        <section id="users-section" class="panel hidden">
+          <h2>Usuários</h2>
+          <form id="user-form" class="admin-form">
+            <div class="field-grid">
+              <label>
+                Nome
+                <input type="text" name="name" required />
+              </label>
+              <label>
+                E-mail
+                <input type="email" name="email" required />
+              </label>
+              <label>
+                Senha
+                <input type="password" name="password" required />
+              </label>
+              <label>
+                Perfil
+                <select name="role">
+                  <option value="client">Cliente</option>
+                  <option value="attendant">Atendente</option>
+                  <option value="provider_admin">Administrador</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit">Adicionar usuário</button>
+          </form>
+          <div id="user-list" class="card-list"></div>
+        </section>
+
+        <section id="chat-section" class="panel hidden">
+          <h2>Chat em tempo real</h2>
+          <div id="chat-box" class="chat-box"></div>
+          <form id="chat-form">
+            <input type="text" id="chat-message" placeholder="Digite sua mensagem" required />
+            <button type="submit">Enviar</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
